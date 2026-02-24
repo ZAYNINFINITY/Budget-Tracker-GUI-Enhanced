@@ -1,0 +1,334 @@
+:root {
+  --bg: #f6f2e9;
+  --ink: #1f1b16;
+  --muted: #6c6259;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --line: rgba(31, 27, 22, 0.14);
+  --accent: #0b7a75;
+  --accent-deep: #085c58;
+  --income: #0a7f4f;
+  --expense: #ba3a2f;
+  --ring: rgba(11, 122, 117, 0.35);
+  --shadow: 0 14px 50px rgba(31, 27, 22, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 550px at -10% -10%, rgba(11, 122, 117, 0.18), transparent 68%),
+    radial-gradient(1000px 480px at 100% 0%, rgba(199, 119, 72, 0.2), transparent 72%),
+    linear-gradient(160deg, #f9f6ef 0%, #f1ece2 46%, #ede5d7 100%);
+  line-height: 1.4;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.loading-screen {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pulse-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--ring);
+  animation: pulse 1.2s infinite;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.reveal {
+  animation: rise 420ms ease-out;
+}
+
+.auth-wrap {
+  width: min(760px, 100%);
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.brand h1,
+.dashboard h1 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.subtle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--line);
+  width: fit-content;
+}
+
+.tabs button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  color: var(--ink);
+  background: var(--surface-strong);
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--ink);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--ring);
+  border-color: transparent;
+}
+
+.primary-btn,
+.ghost-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #fff;
+}
+
+.primary-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ghost-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+}
+
+.form-message {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dashboard {
+  width: min(1200px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric {
+  padding: 16px 20px;
+}
+
+.metric p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.metric h2,
+.metric h3 {
+  margin: 8px 0 0;
+  font-family: "Fraunces", serif;
+}
+
+.metric.income h3 {
+  color: var(--income);
+}
+
+.metric.expense h3 {
+  color: var(--expense);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(500px, 1.4fr);
+  gap: 14px;
+}
+
+.main-grid .glass-card {
+  padding: 18px;
+}
+
+.main-grid h2 {
+  margin-top: 0;
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+th {
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.pill.income {
+  color: var(--income);
+  background: rgba(10, 127, 79, 0.15);
+}
+
+.pill.expense {
+  color: var(--expense);
+  background: rgba(186, 58, 47, 0.14);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px 10px;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .metrics-grid,
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    gap: 10px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--ring);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(11, 122, 117, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(11, 122, 117, 0);
+  }
+}

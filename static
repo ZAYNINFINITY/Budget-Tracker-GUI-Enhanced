@@ -1,0 +1,59 @@
+// Fade in animation
+function animateFadeIn(element) {
+  element.style.opacity = "0";
+  element.style.transform = "translateY(20px)";
+  element.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+  setTimeout(() => {
+    element.style.opacity = "1";
+    element.style.transform = "translateY(0)";
+  }, 10);
+}
+
+// Counter animation for balance
+function animateCounter(element, start, end) {
+  const duration = 1000; // 1 second
+  const step = (end - start) / (duration / 16); // 60fps
+  let current = start;
+  const timer = setInterval(() => {
+    current += step;
+    if ((step > 0 && current >= end) || (step < 0 && current <= end)) {
+      current = end;
+      clearInterval(timer);
+    }
+    element.textContent = `$${current.toFixed(2)}`;
+  }, 16);
+}
+
+// Slide in animation
+function animateSlideIn(element, direction = "left") {
+  const translate = direction === "left" ? "-100%" : "100%";
+  element.style.transform = `translateX(${translate})`;
+  element.style.opacity = "0";
+  element.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+  setTimeout(() => {
+    element.style.transform = "translateX(0)";
+    element.style.opacity = "1";
+  }, 10);
+}
+
+// Bounce animation
+function animateBounce(element) {
+  element.style.animation = "bounce 0.6s ease";
+}
+
+// CSS for bounce animation
+const style = document.createElement("style");
+style.textContent = `
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+`;
+document.head.appendChild(style);
