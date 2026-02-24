@@ -11,7 +11,7 @@
   <img alt="React" src="https://img.shields.io/badge/UI-React-61DAFB?logo=react&logoColor=111" />
 </p>
 
-> GUI-enhanced evolution of the original budget tracker, with **C++ as the business-logic foundation** and a modern web-based interface for usability and scale.
+> This is a **new repository** that serves as an enhanced version of the existing/original budget tracker, with **C++ as the business-logic foundation** and a modern web-based interface for usability and scale.
 
 ## Why This Version
 
